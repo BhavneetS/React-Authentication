@@ -1,11 +1,11 @@
-import { useState } from 'react';
+// import { useState } from 'react';
 import { Form, Link, useSearchParams } from 'react-router-dom';
 
 import classes from './AuthForm.module.css';
 
 function AuthForm() {
   const [searchParams/* , setSearchParams */] = useSearchParams();
-  const isLogin = searchParams.get('mode') === 'Login';
+  const isLogin = searchParams.get('mode') === 'login';
   /* 
     Identify the mode using query params in place of using state values.
   */
