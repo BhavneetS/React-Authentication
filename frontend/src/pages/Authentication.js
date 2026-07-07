@@ -26,6 +26,10 @@ export async function authAction({request}) {
       body: JSON.stringify(requestData)
     })
 
+    if(resp.status === 422 || resp.status === 401) {
+      return resp;
+    }
+
     if(!resp.ok) {
       // throw ()
     } else {

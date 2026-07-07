@@ -1,11 +1,13 @@
 // import { useState } from 'react';
-import { Form, Link, useSearchParams } from 'react-router-dom';
+import { Form, Link, useSearchParams, useActionData } from 'react-router-dom';
 
 import classes from './AuthForm.module.css';
 
 function AuthForm() {
   const [searchParams/* , setSearchParams */] = useSearchParams();
   const isLogin = searchParams.get('mode') === 'login';
+
+  const respData = useActionData();
   /* 
     Identify the mode using query params in place of using state values.
   */
@@ -20,6 +22,12 @@ function AuthForm() {
     <>
       <Form method="post" className={classes.form}>
         <h1>{isLogin ? 'Log in' : 'Create a new user'}</h1>
+          {respData && respData.errors && (
+            <ul>
+              {Object.values(respData.errors).map((err)=>(<li>{err}</li>))}
+            </ul>
+          )}
+          {respData && respData.message && (<p>{respData.message}</p>)}
         <p>
           <label htmlFor="email">Email</label>
           <input id="email" type="email" name="email" required />
